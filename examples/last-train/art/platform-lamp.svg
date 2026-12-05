@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 340" width="280" height="340">
+  <path d="M20 48l28-28h212v254l-26 32H20z" fill="#0b0b0d"/>
+  <path d="M10 42l28-28h212v254l-26 32H10z" fill="#3a3a42"/>
+  <path d="M205 14h45v254l-26 32h-19z" fill="#24242a"/>
+  <path d="M245 14h5v254l-26 32h-6l27-35z" fill="#ff3347"/>
+  <path d="M26 45l15-15h192v232l-19 22H26z" fill="#16161a"/>
+  <path d="M42 55l10-10h157l11 11v72l-12 12H42z" fill="#24242a"/>
+  <path d="M59 72l7-7h129l8 7v49H59z" fill="#0b0b0d"/>
+  <path id="lamp-halo" d="M65 85l7-9h121l7 9v27H65z" fill="#33d1c1" opacity="0"/>
+  <path id="lamp-core" d="M77 90l6-6h101l6 6v13H77z" fill="#33d1c1" opacity="0"/>
+  <path id="lamp-red" d="M77 90l6-6h101l6 6v13H77z" fill="#7d0a1e"/>
+  <path d="M42 154h178v108H42z" fill="#3a3a42"/>
+  <path d="M62 175h142v64H62z" fill="#0b0b0d"/>
+  <g id="switch">
+    <path d="M77 186l15-9h87l12 9v24l-11 11H77z" fill="#ece6dc"/>
+    <path d="M77 207h114v3l-11 11H77z" fill="#bdb4a6"/>
+    <path d="M101 188h66v5h-66z" fill="#8a8a94"/>
+  </g>
+  <defs><clipPath id="cover-track"><path d="M40 150h183v100l-13 12H40z"/></clipPath></defs>
+  <g clip-path="url(#cover-track)">
+    <g id="cover">
+      <path d="M40 153h183v97l-13 12H40z" fill="#24242a"/>
+      <path d="M40 153h183v9H40z" fill="#8a8a94"/>
+      <path d="M40 238h183v12l-13 12H40z" fill="#16161a"/>
+      <path d="M94 224l12-9h51l12 9v10H94z" fill="#0b0b0d"/>
+      <path d="M105 222h54v6h-54z" fill="#c8102e"/>
+    </g>
+  </g>
+  <path d="M32 45h8v4h-8zm187 0h8v4h-8zM32 275h8v4h-8zm178 0h8v4h-8z" fill="#8a8a94"/>
+</svg>

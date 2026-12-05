@@ -1,0 +1,34 @@
+<!-- @dsCard group="角色 Characters" height=380 subtitle="七个经典角色同框站位" -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:var(--void);}
+  .stage{position:relative;padding:var(--space-2) var(--space-2) var(--space-2);background-color:var(--void);
+    background-image:url(../../Motifs/hex-tile.svg);background-size:45px 52px;}
+  .stage::before{content:"";position:absolute;inset:0;background:var(--void);opacity:.55;}
+  .row{position:relative;display:flex;align-items:flex-end;gap:4px;}
+  figure{flex:1;margin:0;display:flex;flex-direction:column;align-items:center;min-width:0;}
+  figure img{width:100%;display:block;}
+  figure.kid img,figure.ai img{width:100%;}
+  figcaption{width:100%;border-top:2px solid var(--ash);padding-top:6px;text-align:left;}
+  .no{font:600 10px/14px var(--font-mono);letter-spacing:.14em;color:var(--alarm);}
+  .nm{font:900 14px/18px var(--font-sans);color:var(--bone);white-space:nowrap;}
+  .rl{font:500 11px/15px var(--font-sans);color:var(--steel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .hud{position:relative;display:flex;justify-content:space-between;margin-bottom:var(--space-1);
+    font:600 11px/16px var(--font-mono);letter-spacing:.14em;color:var(--steel);}
+  .hud b{color:var(--alarm);font-weight:600;}
+</style></head>
+<body>
+<div class="stage">
+  <div class="hud"><span>NOX BIOTECH · CASE FILE <b>CS-0</b></span><span>SUBJECTS: 07</span></div>
+  <div class="row">
+    <figure><img src="../../Characters/01-boss.svg" alt="大老板"><figcaption><div class="no">01 · CEO</div><div class="nm">维克多·诺克斯</div><div class="rl">大老板</div></figcaption></figure>
+    <figure><img src="../../Characters/02-scientist.svg" alt="科学家"><figcaption><div class="no">02 · SCI</div><div class="nm">林澈</div><div class="rl">首席病毒学家</div></figcaption></figure>
+    <figure><img src="../../Characters/03-doctor.svg" alt="医生"><figcaption><div class="no">03 · MED</div><div class="nm">周野</div><div class="rl">急诊医生</div></figcaption></figure>
+    <figure class="kid"><img src="../../Characters/04-kid.svg" alt="小孩"><figcaption><div class="no" style="color:var(--serum)">04 · IMMUNE</div><div class="nm">小满</div><div class="rl">免疫儿童</div></figcaption></figure>
+    <figure><img src="../../Characters/05-hazmat.svg" alt="防化特勤"><figcaption><div class="no">05 · UNIT</div><div class="nm">渡鸦</div><div class="rl">防化特勤</div></figcaption></figure>
+    <figure><img src="../../Characters/06-infected.svg" alt="感染者"><figcaption><div class="no">06 · P-ZERO</div><div class="nm">零号病人</div><div class="rl">感染者</div></figcaption></figure>
+    <figure class="ai"><img src="../../Characters/07-ai.svg" alt="企业AI"><figcaption><div class="no">07 · SYS</div><div class="nm">MERCY</div><div class="rl">企业 AI</div></figcaption></figure>
+  </div>
+</div>
+</body></html>

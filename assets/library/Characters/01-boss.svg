@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" width="400" height="800">
+  
+  <ellipse cx="200" cy="768" rx="118" ry="12" fill="#000" opacity="0.55"></ellipse>
+  
+  <g id="legs">
+    <polygon points="166,590 198,590 195,752 171,752" fill="#24242a"></polygon>
+    <polygon points="202,590 234,590 229,752 205,752" fill="#1a1a1f"></polygon>
+    <polygon points="226,590 234,590 229,752 224,752" fill="#ff3347"></polygon>
+    <polygon points="160,750 196,750 197,764 152,764" fill="#0b0b0d"></polygon>
+    <polygon points="204,750 240,750 248,764 203,764" fill="#0b0b0d"></polygon>
+    <polygon points="160,750 176,750 172,755 157,755" fill="#3a3a42"></polygon>
+  </g>
+  
+  <g id="arm-left">
+    <polygon points="104,192 132,200 140,478 114,482" fill="#1d1d22"></polygon>
+    <polygon points="114,482 140,478 142,494 118,498" fill="#d6a888"></polygon>
+  </g>
+  <g id="arm-right">
+    <polygon points="296,192 268,200 260,478 286,482" fill="#141418"></polygon>
+    <polygon points="286,482 260,478 258,494 282,498" fill="#a87d60"></polygon>
+  </g>
+  
+  <g id="torso">
+    <path d="M150,168 L250,168 L296,190 L284,330 L272,610 L128,610 L116,330 L104,190 Z" fill="#1d1d22"></path>
+    <path d="M200,262 L250,168 L296,190 L284,330 L272,610 L200,610 Z" fill="#141418"></path>
+    <path d="M296,190 L290,190 L278,330 L266,610 L272,610 L284,330 Z" fill="#ff3347"></path>
+    
+    <polygon points="176,170 224,170 200,262" fill="#ece6dc"></polygon>
+    <polygon points="200,170 224,170 200,262" fill="#bdb4a6"></polygon>
+    <polygon points="194,178 206,178 203,188 197,188" fill="#7d0a1e"></polygon>
+    <polygon points="197,188 203,188 210,240 200,258 190,240" fill="#c8102e"></polygon>
+    <polygon points="200,188 203,188 210,240 200,258" fill="#7d0a1e"></polygon>
+    
+    <polygon points="176,170 148,170 164,300 200,262" fill="#0f0f12"></polygon>
+    <polygon points="224,170 252,170 236,300 200,262" fill="#0b0b0d"></polygon>
+    <polygon points="148,170 156,170 170,292 164,300" fill="#2a2a30"></polygon>
+    
+    <polygon points="138,246 160,246 150,232" fill="#c8102e"></polygon>
+    <polygon points="232,224 239,220 246,224 246,232 239,236 232,232" fill="#ff3347"></polygon>
+    <polygon points="226,218 239,211 252,218 252,236 239,243 226,236" fill="#ff3347" opacity="0.25"></polygon>
+    
+    <line x1="200" y1="264" x2="200" y2="610" stroke="#0b0b0d" stroke-width="2"></line>
+    <circle cx="182" cy="330" r="4" fill="#3a3a42"></circle><circle cx="218" cy="330" r="4" fill="#3a3a42"></circle>
+    <circle cx="182" cy="384" r="4" fill="#3a3a42"></circle><circle cx="218" cy="384" r="4" fill="#3a3a42"></circle>
+    <polygon points="128,610 272,610 270,618 130,618" fill="#0b0b0d"></polygon>
+  </g>
+  
+  <g id="head">
+    <rect x="186" y="146" width="28" height="30" fill="#d6a888"></rect>
+    <path d="M158,80 L242,80 L246,130 L230,162 L200,174 L170,162 L154,130 Z" fill="#f0cfb4"></path>
+    <path d="M222,80 L242,80 L246,130 L230,162 L208,171 L224,128 Z" fill="#d6a888"></path>
+    <path d="M242,82 L246,130 L230,162 L228,159 L243,129 L240,84 Z" fill="#ff3347"></path>
+    
+    <path d="M154,104 L158,64 L184,46 L226,48 L248,68 L248,104 L240,86 L204,74 L166,84 Z" fill="#c9c9cf"></path>
+    <path d="M204,74 L226,48 L248,68 L248,104 L240,86 Z" fill="#9a9aa2"></path>
+    <path d="M170,70 L214,58 L230,62 L186,74 Z" fill="#ece6dc" opacity="0.7"></path>
+    
+    <g id="eyes">
+      <polygon points="166,104 194,108 194,112 166,108" fill="#24242a"></polygon>
+      <polygon points="206,108 234,103 234,107 206,112" fill="#24242a"></polygon>
+      <rect x="171" y="116" width="20" height="4" fill="#0b0b0d"></rect>
+      <ellipse cx="220" cy="118" rx="16" ry="9" fill="#ff3347" opacity="0.25"></ellipse>
+      <rect x="210" y="115" width="20" height="6" fill="#ff3347"></rect>
+      <line x1="230" y1="118" x2="243" y2="112" stroke="#c8102e" stroke-width="2"></line>
+    </g>
+    <line x1="200" y1="124" x2="196" y2="138" stroke="#d6a888" stroke-width="3"></line>
+    <path d="M190,150 L206,149 L212,146" fill="none" stroke="#7d0a1e" stroke-width="2.5"></path>
+  </g>
+</svg>

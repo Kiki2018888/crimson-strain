@@ -1,0 +1,37 @@
+<!-- @dsCard group="视频组件 Video UI" height=300 subtitle="警告标题卡 · 危机 / 希望两种" -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:var(--void);}
+  .wrap{display:flex;gap:var(--space-2);padding:var(--space-2);flex-wrap:wrap;align-items:flex-start;}
+  .alert{flex:1;min-width:300px;background:var(--void);border:2px solid var(--graphite);position:relative;overflow:hidden;}
+  .tape{height:20px;background:url(../../Motifs/hazard-tape.svg) repeat-x;background-size:192px 20px;}
+  .core{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-2);
+    background:var(--dried);}
+  .core img{width:76px;height:76px;flex:none;}
+  .lvl{font:600 11px/16px var(--font-mono);letter-spacing:.14em;color:var(--alarm);}
+  .t{font:700 44px/1 var(--font-display);color:var(--bone);letter-spacing:.02em;margin:4px 0;}
+  .t span{color:var(--blood);}
+  .sub{font:500 13px/20px var(--font-sans);color:var(--steel);}
+  .hope .core{background:var(--carbon);}
+  .hope .lvl{color:var(--serum);}
+  .hope .t span{color:var(--serum);}
+  .hope .bar{height:6px;background:var(--serum);}
+  .ring{width:76px;height:76px;flex:none;border-radius:var(--radius-round);border:6px solid var(--serum);box-sizing:border-box;
+    display:grid;place-items:center;}
+  .ring i{width:26px;height:26px;border-radius:var(--radius-round);background:var(--serum);}
+</style></head>
+<body><div class="wrap">
+  <div class="alert">
+    <div class="tape"></div>
+    <div class="core"><img src="../../Motifs/virion.svg" alt="">
+      <div><div class="lvl">BSL-4 · CONTAINMENT BREACH</div><div class="t">OUTBREAK <span>爆发</span></div><div class="sub">第七实验室 · 03:12 · 样本 CS-0 泄漏</div></div></div>
+    <div class="tape"></div>
+  </div>
+  <div class="alert hope">
+    <div class="bar"></div>
+    <div class="core"><div class="ring"><i></i></div>
+      <div><div class="lvl">SERUM · TRIAL 01 · CONFIRMED</div><div class="t">CURE <span>血清</span></div><div class="sub">抗体来源：免疫儿童 小满</div></div></div>
+    <div class="bar"></div>
+  </div>
+</div></body></html>

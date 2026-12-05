@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+<!-- AZURE 蔚蓝联盟 · 联盟徽记：圆 = 守护，波浪 = 生命与海洋，上方光点 = 希望 -->
+<circle cx="160" cy="160" r="148" fill="#5cc8ff" opacity="0.12"/><circle cx="160" cy="160" r="120" fill="#1f6fe5"/><circle cx="160" cy="160" r="93.6" fill="none" stroke="#f4f7fb" stroke-width="14.4"/><path d="M100.0,166.0 Q130.0,136.0 160,166.0 T220.0,166.0" fill="none" stroke="#f4f7fb" stroke-width="16.8" stroke-linecap="round"/><circle cx="160" cy="114.4" r="16.8" fill="#5cc8ff"/><path d="M160,40 A120,120 0 0,1 280,160 L268,160 A108,108 0 0,0 160,52 Z" fill="#5cc8ff"/>
+</svg>

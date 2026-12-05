@@ -1,0 +1,61 @@
+<!-- @dsCard group="动画 Motion" height=300 subtitle="六种基础动效，实时播放" -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:var(--void);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--space-1);padding:var(--space-2);}
+  .tile{background:var(--carbon);padding:10px;}
+  .tile svg{display:block;width:100%;height:110px;background:var(--void);}
+  .n{font:900 14px/20px var(--font-sans);color:var(--bone);margin-top:8px;}
+  .d{font:600 10px/14px var(--font-mono);letter-spacing:.12em;color:var(--steel);}
+  /* blink */
+  .eye{transform-box:fill-box;transform-origin:center;animation:blink 3.5s linear infinite;}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  /* breathe */
+  .chest{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite;}
+  .bhead{animation:bob 3.2s ease-in-out infinite;}
+  @keyframes breathe{50%{transform:scaleY(1.03)}}
+  @keyframes bob{50%{transform:translateY(-3px)}}
+  /* pulse */
+  .halo{transform-box:fill-box;transform-origin:center;animation:pulse 1.2s cubic-bezier(.6,0,.2,1) infinite;}
+  .vein{animation:veins 1.2s cubic-bezier(.6,0,.2,1) infinite;}
+  @keyframes pulse{0%,100%{opacity:.15;transform:scale(1)}30%{opacity:.4;transform:scale(1.15)}}
+  @keyframes veins{0%,100%{opacity:.45}30%{opacity:1}}
+  /* scan */
+  .beam{animation:scan .8s linear infinite;}
+  @keyframes scan{from{transform:translateX(0)}to{transform:translateX(84px)}}
+  /* glitch */
+  .gl{animation:glitch 2.4s steps(1) infinite;}
+  @keyframes glitch{0%,86%,100%{transform:none;opacity:1}88%{transform:translateX(6px)}90%{transform:translateX(-4px);opacity:.6}92%{transform:translateX(3px)}}
+  /* ecg */
+  .ecg{stroke-dasharray:420;animation:ecg 1.6s linear infinite;}
+  @keyframes ecg{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+  .spin{transform-box:fill-box;transform-origin:center;animation:spin 20s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style></head>
+<body><div class="grid">
+  <div class="tile">
+    <svg viewBox="0 0 160 120"><rect x="40" y="20" width="80" height="80" fill="var(--skin-1)"/><rect x="92" y="20" width="28" height="80" fill="var(--skin-1-shade)"/>
+      <rect class="eye" x="54" y="52" width="20" height="5" fill="var(--void)"/><rect class="eye" x="86" y="50" width="20" height="8" fill="var(--alarm)"/></svg>
+    <div class="n">眨眼 blink</div><div class="d">4F CLOSE · 4F OPEN</div></div>
+  <div class="tile">
+    <svg viewBox="0 0 160 120"><rect class="chest" x="50" y="58" width="60" height="58" fill="var(--graphite)"/><rect x="104" y="58" width="6" height="58" fill="var(--alarm)"/>
+      <rect class="bhead" x="64" y="22" width="32" height="34" fill="var(--skin-2)"/></svg>
+    <div class="n">呼吸 breathe</div><div class="d">3.2S · SINE</div></div>
+  <div class="tile">
+    <svg viewBox="0 0 160 120"><circle class="halo" cx="80" cy="60" r="38" fill="var(--alarm)"/><rect x="58" y="26" width="44" height="68" fill="var(--skin-pale)"/>
+      <polyline class="vein" points="74,94 72,76 80,64 76,48 84,36" fill="none" stroke="var(--alarm)" stroke-width="3"/><polyline class="vein" points="72,76 62,70" fill="none" stroke="var(--alarm)" stroke-width="2"/></svg>
+    <div class="n">脉动 pulse</div><div class="d">1.2S · HEARTBEAT</div></div>
+  <div class="tile">
+    <svg viewBox="0 0 160 120"><rect x="30" y="30" width="100" height="70" fill="var(--graphite)"/>
+      <rect x="38" y="52" width="84" height="16" fill="var(--blood-deep)"/><rect class="beam" x="38" y="52" width="12" height="16" fill="var(--alarm)"/></svg>
+    <div class="n">扫描 scan</div><div class="d">0.8S · LINEAR</div></div>
+  <div class="tile">
+    <svg viewBox="0 0 160 120"><g class="gl"><text x="80" y="70" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="34" fill="var(--alarm)">MERCY</text></g>
+      <rect x="30" y="76" width="100" height="2" fill="var(--alarm)" opacity=".3"/><rect x="30" y="50" width="100" height="2" fill="var(--alarm)" opacity=".3"/></svg>
+    <div class="n">故障 glitch</div><div class="d">2–3F · STEPPED</div></div>
+  <div class="tile">
+    <svg viewBox="0 0 160 120"><g class="spin"><image href="../../Motifs/virion.svg" x="56" y="10" width="48" height="48"/></g>
+      <polyline class="ecg" points="0,92 50,92 58,92 64,72 72,108 78,84 84,92 160,92" fill="none" stroke="var(--alarm)" stroke-width="3"/></svg>
+    <div class="n">心电 / 自转 ecg</div><div class="d">1.6S SWEEP · 20S SPIN</div></div>
+</div></body></html>

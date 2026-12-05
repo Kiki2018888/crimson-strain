@@ -1,0 +1,101 @@
+/* CRIMSON STRAIN 赤疫 — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --void: #0b0b0d; /* 画面底色、最深阴影、鞋。整套画面 60% 面积是它。 */
+  --carbon: #16161a; /* 次级底色：卡片、面罩、道具暗面。 */
+  --graphite: #24242a; /* 黑色服装亮面（西装、防化服、裤子）。在 void 上靠它与轮廓光区分。 */
+  --ash: #3a3a42; /* 灰色布料（感染者卫衣）、六边形网格线、分隔线、按钮扣。 */
+  --steel: #8a8a94; /* 次要文字、仪器金属（听诊器）、数据注释。void 上 5.9:1。 */
+  --bone: #ece6dc; /* 主文字、白大褂、口罩、高光。偏暖骨白，不用纯白。void 上 16:1。 */
+  --bone-shade: #bdb4a6; /* 白色物体的唯一一级阴影（白大褂、口罩、玩偶）。 */
+  --blood: #c8102e; /* 品牌主红：领带、儿童雨衣、警戒带、大标题。只用于 24px 以上文字（void 上 3.3:1）。 */
+  --blood-deep: #7d0a1e; /* 红色物体的唯一一级阴影；嘴部线条。 */
+  --dried: #3d0a12; /* 最暗红：背景暗红氛围块、感染者口部。 */
+  --alarm: #ff3347; /* 发光红：右侧轮廓光、感染脉络、警报灯、屏幕数据、小字号红色文字（void 上 5.4:1）。 */
+  --serum: #33d1c1; /* 全套唯一冷色 = 解药 / 免疫 / 希望。每个画面最多一处（血清、免疫腕带、医生帽沿）。 */
+  --hazard: #f2b21b; /* 黄色警示，仅用于真实警告牌与倒计时，一个镜头最多一处。人物身上不用。 */
+  --skin-1: #f0cfb4; /* 浅肤色亮面（大老板、小满）。 */
+  --skin-1-shade: #d6a888; /* 浅肤色阴影。 */
+  --skin-2: #c98f6a; /* 中肤色亮面（林澈）。 */
+  --skin-2-shade: #a46c4c; /* 中肤色阴影。 */
+  --skin-3: #8a5a3c; /* 深肤色亮面（周野）。 */
+  --skin-3-shade: #66402a; /* 深肤色阴影。 */
+  --skin-pale: #d8c7bc; /* 感染者失血苍白肤色；阴影用 #b29f93。 */
+  --hair-dark: #1a1416; /* 黑发（带一点暖），比 void 亮一档，能在黑底上读出发型。 */
+  --hair-silver: #c9c9cf; /* 银发（大老板），阴影 #9a9aa2。 */
+}
+:root {
+  --space-1: 8px; /* HUD 标签内边距、元素最小间隔。 */
+  --space-2: 16px; /* 卡片内边距。 */
+  --space-3: 32px; /* 画面安全边距（竖屏 1080 宽时 ×2 = 64px）。 */
+  --space-4: 64px; /* 人物之间的站位间隔、大区块间距。 */
+  --radius-none: 0px; /* 默认：一切科技与权力物体用 45° 切角，不用圆角。 */
+  --radius-chip: 2px; /* HUD 小标签、按钮。 */
+  --radius-round: 999px; /* 只给儿童、病毒、培养皿：圆 = 生命或纯真。 */
+  --stroke-hair: 1.5px; /* 全息网格、次级脉络。 */
+  --stroke-detail: 2px; /* 眼镜反光、感染脉络、嘴线。 */
+  --stroke-mark: 4px; /* 听诊器、领口红边、镜框。 */
+  --stroke-heavy: 8px; /* 道具杆、徽记外框。 */
+  --glow-core: 1; /* 发光物核心（屏幕、眼睛、液体）。 */
+  --glow-halo: 0.25; /* 核心外一圈光晕形状。 */
+  --glow-field: 0.08; /* 大范围环境光、投影光锥。 */
+  --holo-fill: 0.14; /* 全息体填充（MERCY）。 */
+  --font-display: "Oswald", "Noto Sans SC", sans-serif;
+  --font-sans: "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-title-xl: 700 96px/0.95 var(--font-display); /* 片头 / 封面主标题，全大写英文 + 中文黑体。 */
+  --text-title-l: 700 56px/1 var(--font-display); /* 章节标题、警告标题卡。 */
+  --text-title-m: 600 32px/1.1 var(--font-display); /* 人物名、档案卡标题。 */
+  --text-body: 400 16px/26px var(--font-sans); /* 旁白字幕、正文说明。 */
+  --text-caption: 500 13px/20px var(--font-sans); /* 注释、角色副标题。 */
+  --text-label: 600 12px/16px var(--font-mono); /* HUD 标签、编号、状态，全大写。 */
+  --text-readout: 500 20px/24px var(--font-mono); /* 数据读数、倒计时。 */
+}
+.title-xl {
+  font-family: var(--font-display);
+  font-size: 96px;
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.title-l {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.title-m {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.readout {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}

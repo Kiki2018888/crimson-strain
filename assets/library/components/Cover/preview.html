@@ -1,0 +1,29 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:var(--void);}
+  .cv{position:relative;width:960px;height:300px;background:var(--void);overflow:hidden;}
+  svg{position:absolute;left:0;top:0;}
+  .blood{fill:var(--blood);} .carbon{fill:var(--carbon);} .dried{fill:var(--dried);}
+  .alarm{fill:var(--alarm);} .bone{fill:var(--bone);} .void{fill:var(--void);}
+  .txt{position:absolute;left:var(--space-3);bottom:var(--space-3);max-width:440px;}
+  h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:72px;line-height:.95;color:var(--bone);letter-spacing:.01em;}
+  p{margin:12px 0 0;font:500 14px/20px var(--font-sans);color:var(--steel);}
+</style></head>
+<body><div class="cv">
+<svg width="960" height="300" viewBox="0 0 960 300">
+  <!-- blocks: blood 192×300 (space-4×3) · carbon 96×236 · dried 160×128 · alarm 160×16 (space-2) · bone 64×64 (space-4); all radius-none -->
+  <!-- arrangement: one tall slab bleeding top and bottom, satellites stepped to its sides, dried bleeding off top-right -->
+  <!-- pattern: hazard stripes — the system calls itself loud, warning-tape, 45° cuts; void stripes 16 wide at a 32 pitch (space-3) cut into the blood slab -->
+  <!-- scales: space-2 16, space-3 32, space-4 64; radius-none 0 -->
+  <defs><clipPath id="slab"><rect x="600" y="0" width="192" height="300"/></clipPath></defs>
+  <rect class="carbon" x="496" y="64" width="96" height="236"/>
+  <rect class="blood" x="600" y="0" width="192" height="300"/>
+  <g clip-path="url(#slab)"><polygon class="void" points="600,0 616,0 316,300 300,300"/><polygon class="void" points="632,0 648,0 348,300 332,300"/><polygon class="void" points="664,0 680,0 380,300 364,300"/><polygon class="void" points="696,0 712,0 412,300 396,300"/><polygon class="void" points="728,0 744,0 444,300 428,300"/><polygon class="void" points="760,0 776,0 476,300 460,300"/><polygon class="void" points="792,0 808,0 508,300 492,300"/><polygon class="void" points="824,0 840,0 540,300 524,300"/><polygon class="void" points="856,0 872,0 572,300 556,300"/><polygon class="void" points="888,0 904,0 604,300 588,300"/><polygon class="void" points="920,0 936,0 636,300 620,300"/><polygon class="void" points="952,0 968,0 668,300 652,300"/><polygon class="void" points="984,0 1000,0 700,300 684,300"/><polygon class="void" points="1016,0 1032,0 732,300 716,300"/><polygon class="void" points="1048,0 1064,0 764,300 748,300"/><polygon class="void" points="1080,0 1096,0 796,300 780,300"/></g>
+  <rect class="dried" x="800" y="0" width="160" height="128"/>
+  <rect class="alarm" x="800" y="136" width="160" height="16"/>
+  <rect class="bone" x="800" y="160" width="64" height="64"/>
+</svg>
+<div class="txt"><h1>CRIMSON<br>STRAIN 赤疫</h1><p>现代生物危机题材 · 红黑矢量美术规范</p></div>
+</div></body></html>

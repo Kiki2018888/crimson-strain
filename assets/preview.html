@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赤疫 · 剧情预览</title>
+<style>
+@@TOKENS@@
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--carbon); color: var(--bone); font: 15px/1.45 var(--font-sans); }
+main { min-height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; align-items: center; }
+#stage { display: block; margin: auto; width: min(100vw, calc((100dvh - 115px) * var(--ratio))); aspect-ratio: var(--ratio); background: var(--void); }
+#controls { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto auto auto; align-items: center; gap: 12px; width: min(960px,100%); margin: 8px auto 18px; padding: 0 16px; }
+#position { font: 13px var(--font-mono); color: var(--steel); white-space: nowrap; }
+#seekbar { width: 100%; accent-color: var(--alarm); }
+button, select { background: var(--graphite); border: 1px solid var(--ash); color: var(--bone); font: inherit; padding: 7px 10px; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--alarm); outline-offset: 3px; }
+#notice { margin: 12px auto; padding: 0 16px; max-width: 900px; color: var(--alarm); }
+[hidden], body[data-capture] #controls { display: none; }
+body[data-capture] { overflow: hidden; }
+body[data-capture] main { display: block; }
+body[data-capture] #stage { width: 100vw; height: 100vh; }
+#kit-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--void); font: 16px/1.35 'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif; color: var(--bone); }
+#kit-stage .scene { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+#kit-stage .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+#kit-stage .ch { position: absolute; left: 0; top: 0; width: 400px; height: 800px; transform-origin: 0 0; }
+#kit-stage .ch svg { display: block; width: 400px; height: 800px; overflow: visible; }
+#kit-stage .abs { position: absolute; }
+#kit-stage .mono { font-family: 'DejaVu Sans Mono',Consolas,monospace; letter-spacing: .14em; }
+#kit-subs { position: absolute; left: 60px; right: 124px; top: 1328px; text-align: center; z-index: 50; pointer-events: none; }
+#kit-subs .who { display: table; margin: 0 auto 10px; padding: 8px 14px; font: 700 28px/1 'DejaVu Sans Mono','Microsoft YaHei',monospace; letter-spacing: .14em; }
+#kit-subs .line { display: inline-block; white-space: pre-line; font-weight: 900; font-size: 49px; line-height: 1.27; padding: 8px 24px; background: rgba(11,11,13,.72); text-shadow: 0 3px 0 var(--void); }
+#kit-flash { position: absolute; inset: 0; z-index: 60; opacity: 0; pointer-events: none; }
+@media (max-width: 530px) {
+  #controls { grid-template-columns: auto minmax(60px, 1fr) auto; gap: 8px; }
+  #shots { grid-column: 1 / 3; }
+}
+</style>
+<main>
+  <svg id="stage" viewBox="0 0 1280 720" style="--ratio:16/9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="剧情画面"></svg>
+  <nav id="controls" aria-label="播放控制">
+    <button id="play" type="button">播放</button>
+    <input id="seekbar" aria-label="时间轴" type="range" min="0" value="0" step="0.001">
+    <output id="position"></output>
+    <select id="shots" aria-label="跳转到镜头"></select>
+    <select id="aspect" aria-label="画幅"><option value="16x9">16:9 横屏</option><option value="9x16">9:16 竖屏</option></select>
+  </nav>
+</main>
+<p id="notice" role="alert" hidden></p>
+<script id="crimson-art" type="application/json">@@DRAWINGS@@</script>
+<script>
+@@KIT@@
+</script>
+<script>
+@@ANIMATION@@
+</script>
+<script>
+@@STORY@@
+</script>
+<script>
+try {
+  @@MOUNT@@
+} catch (error) {
+  const notice = document.getElementById('notice');
+  notice.hidden = false;
+  notice.textContent = error.message;
+  throw error;
+}
+</script>
+</html>

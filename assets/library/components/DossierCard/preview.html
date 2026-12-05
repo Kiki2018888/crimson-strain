@@ -1,0 +1,53 @@
+<!-- @dsCard group="视频组件 Video UI" height=330 subtitle="人物出场档案卡 · 三种状态" -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:var(--void);}
+  .wrap{display:flex;gap:var(--space-2);padding:var(--space-2);flex-wrap:wrap;}
+  .card{--accent:var(--alarm);flex:1;min-width:230px;max-width:320px;background:var(--carbon);position:relative;
+    clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));}
+  .card.immune{--accent:var(--serum);}
+  .top{display:flex;justify-content:space-between;padding:8px 12px;background:var(--graphite);
+    font:600 10px/14px var(--font-mono);letter-spacing:.14em;color:var(--steel);}
+  .top b{color:var(--accent);font-weight:600;}
+  .body{display:flex;gap:12px;padding:12px;}
+  .pic{width:92px;height:120px;flex:none;background:var(--void);border:2px solid var(--ash);overflow:hidden;position:relative;}
+  .pic img{position:absolute;width:220px;left:-64px;top:-20px;}
+  .pic.kid img{width:240px;left:-74px;top:-200px;}
+  .pic.ai img{width:200px;left:-54px;top:-120px;}
+  .pic::after{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--accent);}
+  .info{min-width:0;}
+  .name{font:900 20px/24px var(--font-sans);color:var(--bone);}
+  .en{font:500 13px/16px var(--font-display);letter-spacing:.06em;color:var(--steel);text-transform:uppercase;margin-bottom:8px;}
+  dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font:500 10px/14px var(--font-mono);letter-spacing:.1em;}
+  dt{color:var(--steel);} dd{margin:0;color:var(--bone);}
+  .bar{margin:0 12px 14px;}
+  .bar .lbl{display:flex;justify-content:space-between;font:600 10px/14px var(--font-mono);letter-spacing:.14em;color:var(--steel);margin-bottom:4px;}
+  .bar .lbl b{color:var(--accent);font-weight:600;}
+  .track{height:8px;background:var(--graphite);display:flex;gap:2px;}
+  .track i{flex:1;background:var(--ash);}
+  .track i.on{background:var(--accent);}
+</style></head>
+<body><div class="wrap">
+  <div class="card">
+    <div class="top"><span>CLEARANCE <b>Ω</b></span><span>FILE 01</span></div>
+    <div class="body"><div class="pic"><img src="../../Characters/01-boss.svg" alt=""></div>
+      <div class="info"><div class="name">维克多·诺克斯</div><div class="en">Victor Nox</div>
+      <dl><dt>ROLE</dt><dd>NOX 生物 CEO</dd><dt>AGE</dt><dd>58</dd><dt>NOTE</dt><dd>右眼为义眼</dd></dl></div></div>
+    <div class="bar"><div class="lbl"><span>THREAT</span><b>EXTREME</b></div><div class="track"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  </div>
+  <div class="card immune">
+    <div class="top"><span>STATUS <b>IMMUNE</b></span><span>FILE 04</span></div>
+    <div class="body"><div class="pic kid"><img src="../../Characters/04-kid.svg" alt=""></div>
+      <div class="info"><div class="name">小满</div><div class="en">Xiao Man</div>
+      <dl><dt>ROLE</dt><dd>抗体携带者</dd><dt>AGE</dt><dd>8</dd><dt>NOTE</dt><dd>不肯放下兔子</dd></dl></div></div>
+    <div class="bar"><div class="lbl"><span>ANTIBODY</span><b>98%</b></div><div class="track"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  </div>
+  <div class="card">
+    <div class="top"><span>STATUS <b>INFECTED</b></span><span>FILE 06</span></div>
+    <div class="body"><div class="pic"><img src="../../Characters/06-infected.svg" alt=""></div>
+      <div class="info"><div class="name">零号病人</div><div class="en">Patient Zero</div>
+      <dl><dt>ROLE</dt><dd>首例感染者</dd><dt>AGE</dt><dd>—</dd><dt>NOTE</dt><dd>身份已被抹除</dd></dl></div></div>
+    <div class="bar"><div class="lbl"><span>INFECTION</span><b>STAGE 3/5</b></div><div class="track"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+  </div>
+</div></body></html>

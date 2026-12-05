@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" width="400" height="800">
+  
+  <ellipse cx="200" cy="768" rx="96" ry="11" fill="#000" opacity="0.55"></ellipse>
+  
+  <g id="spores" fill="#ff3347">
+    <circle cx="96" cy="300" r="3" opacity="0.8"></circle><circle cx="84" cy="380" r="2" opacity="0.5"></circle>
+    <circle cx="312" cy="250" r="3" opacity="0.7"></circle><circle cx="326" cy="340" r="2" opacity="0.5"></circle>
+    <circle cx="300" cy="140" r="2" opacity="0.6"></circle><circle cx="110" cy="170" r="2.5" opacity="0.6"></circle>
+    <circle cx="96" cy="300" r="8" opacity="0.15"></circle><circle cx="312" cy="250" r="8" opacity="0.15"></circle>
+  </g>
+  <g id="legs">
+    <polygon points="170,548 196,548 192,738 174,738" fill="#24242a"></polygon>
+    <polygon points="206,548 232,548 228,738 210,738" fill="#1a1a1f"></polygon>
+    <polygon points="170,736 194,736 196,760 160,760" fill="#d8c7bc"></polygon>
+    <polygon points="208,736 230,736 240,760 206,760" fill="#b29f93"></polygon>
+  </g>
+  <g id="torso">
+    <path d="M142,200 L252,190 L286,222 L278,560 L256,546 L242,566 L222,548 L202,568 L182,548 L162,566 L144,548 L124,560 L116,226 Z" fill="#3a3a42"></path>
+    <path d="M204,196 L252,190 L286,222 L278,560 L256,546 L242,566 L222,548 L206,560 Z" fill="#2c2c32"></path>
+    <path d="M286,222 L278,560 L272,556 L280,224 Z" fill="#ff3347"></path>
+    <rect x="150" y="430" width="100" height="44" fill="#2c2c32"></rect>
+    
+    <rect x="124" y="494" width="26" height="8" fill="#ece6dc"></rect>
+  </g>
+  <g id="arm-left">
+    <polygon points="118,228 146,232 150,500 124,504" fill="#3a3a42"></polygon>
+    <polygon points="124,502 150,500 152,540 146,566 138,548 132,568 126,548 122,560" fill="#d8c7bc"></polygon>
+    <polyline points="138,504 136,520 142,534 138,550" fill="none" stroke="#ff3347" stroke-width="2"></polyline>
+    <polyline points="136,520 128,532" fill="none" stroke="#ff3347" stroke-width="1.5"></polyline>
+    <ellipse cx="138" cy="530" rx="20" ry="30" fill="#ff3347" opacity="0.12"></ellipse>
+  </g>
+  <g id="arm-right">
+    <polygon points="256,226 286,222 294,492 266,496" fill="#2c2c32"></polygon>
+    <polygon points="266,494 294,490 296,532 288,552 282,534 276,552 270,534 266,546" fill="#b29f93"></polygon>
+    <polygon points="286,222 294,492 298,492 290,222" fill="#ff3347"></polygon>
+  </g>
+  <g id="head">
+    
+    <path d="M144,98 L196,70 L252,94 L270,172 L258,218 L142,218 L132,170 Z" fill="#3a3a42"></path>
+    <path d="M196,70 L252,94 L270,172 L258,218 L210,218 Z" fill="#2c2c32"></path>
+    <path d="M252,94 L270,172 L258,218 L254,216 L264,172 L248,98 Z" fill="#ff3347"></path>
+    <path d="M162,124 L238,124 L248,206 L152,206 Z" fill="#0b0b0d"></path>
+    <path d="M170,146 L232,146 L236,186 L220,208 L200,214 L180,208 L166,186 Z" fill="#d8c7bc"></path>
+    <path d="M214,146 L232,146 L236,186 L220,208 L206,212 L218,180 Z" fill="#b29f93"></path>
+    <polygon points="162,124 240,124 236,166 166,166" fill="#0b0b0d" opacity="0.88"></polygon>
+    <g id="eyes">
+      <ellipse cx="185" cy="164" rx="13" ry="7" fill="#ff3347" opacity="0.3"></ellipse>
+      <ellipse cx="217" cy="164" rx="13" ry="7" fill="#ff3347" opacity="0.3"></ellipse>
+      <polygon points="176,162 194,164 192,168 177,166" fill="#ff3347"></polygon>
+      <polygon points="208,164 226,162 225,166 210,168" fill="#ff3347"></polygon>
+    </g>
+    
+    <polyline points="226,212 224,196 230,186 228,174" fill="none" stroke="#ff3347" stroke-width="2"></polyline>
+    <polyline points="224,196 216,190" fill="none" stroke="#ff3347" stroke-width="1.5"></polyline>
+    <polyline points="230,186 236,180" fill="none" stroke="#ff3347" stroke-width="1.5"></polyline>
+    <path d="M190,194 L201,192 L210,195" fill="none" stroke="#3d0a12" stroke-width="3"></path>
+  </g>
+</svg>
