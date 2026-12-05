@@ -1,0 +1,116 @@
+# 第 0 集《零号样本》—— 本技能的参考样片（标准答案）。
+# 按《01-分镜脚本书写规范》写成，film.js 逐条实现。新片子先对照这里的写法。
+meta:
+  series: CRIMSON STRAIN 赤疫
+  episode: 0
+  episode_title: 零号样本
+  format: {width: 1080, height: 1920, fps: 30}
+  duration: 36
+  logline: 实验室样本自行变异，老板选择封锁消息，病毒走上街头；一个孩子身上的抗体成了唯一的希望。
+  structure: [冷开场钩子, 引发事件, 决策升级, 扩散代价, 转折希望, 片名悬念]
+cast:
+  - {id: char.linche, as: 林澈, note: 紧张、细看样本，容易受惊}
+  - {id: char.boss, as: 诺克斯, note: 几乎不动，义眼亮起代表下决定}
+  - {id: char.zero, as: 零号病人, note: 拖沓前倾，颈部脉络同心跳}
+  - {id: char.liufang, as: 刘芳, note: 提袋快走，咳嗽}
+  - {id: char.chenmo, as: 陈默, note: 手插口袋，偏头看}
+  - {id: char.xiaoman, as: 小满, note: 主角，抱兔子，腕带青光；头部转动不超过 ±2°}
+props: [prop.ecg, prop.sigil, prop.hex-tile, prop.monitor.red, prop.virion]
+scenes:
+  - id: s1_cold
+    title: 冷开场
+    duration: 4
+    purpose: 钩子——凌晨实验室里有个生命体征在跳
+    palette: red
+    background: 纯黑 + 六边形网格（0.2）+ HUD 四角
+    transition_in: cut
+    camera: [{move: push_in, from: 1.0, to: 1.06, focus: [540, 960]}]
+    fx:
+      - {t: [0.2, 2.2], type: ecg_line, color: alarm}
+      - {t: [2.4, 4], type: glow, target: prop.sigil, pattern: flare_then_hold}
+      - {t: [0.4, 4], type: hud_text, text: "NOX BIOTECH · LAB-07 · 03:12"}
+    sound: [{t: 0, sfx: drone}, {t: [0.62, 1.29, 1.96], sfx: beep}, {t: 3.85, sfx: boom}]
+  - id: s2_lab
+    title: 实验室
+    duration: 7
+    purpose: 引发事件——样本在林澈眼前自己变异并泄漏
+    palette: red
+    background: 六边形网格墙 + 红色显示器 + 实验台
+    transition_in: cut
+    layout: [{id: char.linche, shot: close, x: 560, feet_y: 2230, scale: 2.35}]
+    camera:
+      - {move: push_in, from: 1.0, to: 1.08, focus: [560, 900]}
+      - {move: punch_in, t: 4.4, to: 1.16}
+      - {move: shake, t: 4.4, amp: 24}
+    beats:
+      - {t: [0.6, 1.6], who: char.linche, action: arm_raise, params: {side: right, deg: -12}, acting: 举起样本管对着灯看}
+      - {t: [1.2, 4.4], who: char.linche, action: glow, params: {anchor: vial, pattern: pulse_accelerating}, acting: 样本越跳越快}
+      - {t: [2.6, 3.4], who: char.linche, action: head_tilt, params: {deg: 5}, acting: 凑近细看，不敢相信}
+      - {t: [4.2, 4.85], who: char.linche, action: startle, params: {height: 30}, acting: 管子裂开的瞬间吓得一缩}
+      - {t: [4.2, 6.5], who: char.linche, action: eyes_wide, params: {scale: 1.3}, acting: 反应——瞪大眼僵住}
+    fx: [{t: 4.4, type: burst, from: char.linche.vial}, {t: 4.4, type: flash}, {t: [4.5, 7], type: alarm_border}]
+    dialogue: [{t: [1.1, 4.35], who: 林澈, faction: nox, line: "……它在自己变异？"}]
+    sound: [{t: 0, sfx: drone}, {t: 1.2, sfx: heartbeat, bpm: 80}, {t: 4.4, sfx: crack}, {t: 4.45, sfx: boom}, {t: 4.6, sfx: alarm}]
+  - id: s3_boss
+    title: 办公室
+    duration: 7
+    purpose: 决策升级——老板选择封锁消息
+    palette: red
+    background: 暗红大窗 + 楼群剪影 + 窗框立柱
+    transition_in: cut
+    layout: [{id: char.boss, shot: medium, x: 560, feet_y: 1800, scale: 1.55}]
+    camera: [{move: push_in, from: 1.04, to: 1.32, focus_from: [560, 980], focus_to: [580, 760]}]
+    beats:
+      - {t: [0.3, 2.4], who: char.boss, action: custom, acting: 档案卡滑入介绍身份，人几乎不动}
+      - {t: [3.3, 3.8], who: char.boss, action: head_turn, params: {dir: right, deg: -3}, acting: 微微转头看向镜头}
+      - {t: [3.6, 7], who: char.boss, action: glow, params: {anchor: cyber_eye, pattern: flare_then_hold}, acting: 义眼亮起——下了决定}
+    fx: [{t: [0.3, 2.4], type: dossier, target: char.boss}]
+    dialogue: [{t: [2.6, 6.95], who: 诺克斯, faction: nox, line: "封锁消息。\n今晚什么都没发生。"}]
+    sound: [{t: 0, sfx: drone}, {t: 0.3, sfx: whoosh}, {t: 2.4, sfx: whoosh}, {t: 3.6, sfx: beep_low}, {t: 6.85, sfx: boom}]
+  - id: s4_street
+    title: 街头
+    duration: 8
+    purpose: 扩散与代价——病毒走上街头，普通人中招
+    palette: neutral
+    background: 远近两层楼群（视差）+ 路面虚线 + 红色站牌
+    transition_in: cut
+    layout:
+      - {id: char.chenmo, shot: full, x: 880, feet_y: 1700, scale: 1.15, depth: back}
+      - {id: char.liufang, shot: full, feet_y: 1740, scale: 1.2}
+      - {id: char.zero, shot: full, feet_y: 1760, scale: 1.25, depth: front}
+    camera: [{move: push_in, from: 1.0, to: 1.05, focus: [540, 1100]}, {move: parallax, speeds: [6, 14]}]
+    beats:
+      - {t: [0, 6], who: char.zero, action: walk_across, params: {from_x: -150, to_x: 300, speed: slow, style: hunched}, acting: 拖着步子走进人群}
+      - {t: [0.6, 4.6], who: char.liufang, action: walk_across, params: {from_x: 1200, to_x: 610, speed: fast}, acting: 提袋赶路，迎面撞上}
+      - {t: [4.8, 5.8], who: char.liufang, action: cough, params: {times: 2}, acting: 擦肩之后开始咳}
+      - {t: [5.0, 5.8], who: char.chenmo, action: head_turn, params: {dir: left, deg: 6}, acting: 反应——偏头看向咳嗽的人}
+    fx:
+      - {t: [0.5, 8], type: trail, from: char.zero.neck_vein, color: alarm}
+      - {t: [1.0, 5.5], type: counter, label: INFECTED, from: 0, to: 1284}
+      - {t: [6.2, 8], type: alert_title, kind: crisis, en: OUTBREAK, cn: 爆发}
+    sound: [{t: 0, sfx: city}, {t: 0, sfx: steps}, {t: 4.9, sfx: cough}, {t: 6.2, sfx: boom}, {t: 6.2, sfx: alarm}]
+  - id: s5_hope
+    title: 抗体
+    duration: 6
+    purpose: 转折——孢子撞上小满被青光弹开，红切到蓝
+    palette: blue
+    background: 深蓝底 + 网格线 + 圆角大窗 + azure 地平线
+    transition_in: sky_wipe
+    layout: [{id: char.xiaoman, shot: medium, x: 540, feet_y: 1640, scale: 1.55}]
+    camera: [{move: push_in, from: 1.0, to: 1.1, focus: [540, 1260]}]
+    beats:
+      - {t: [0.7, 1.4], who: char.xiaoman, action: flinch, params: {height: 12}, acting: 孢子飘来，缩了一下}
+      - {t: [1.2, 2.4], who: char.xiaoman, action: eyes_wide, params: {scale: 1.2}, acting: 害怕}
+      - {t: [2.4, 6], who: char.xiaoman, action: glow, params: {anchor: wristband, color: serum, pattern: flare_then_hold}, acting: 腕带亮起，孢子被弹开}
+      - {t: [3.2, 3.8], who: char.xiaoman, action: blink, acting: 反应——眨眼，不明白发生了什么}
+    fx: [{t: 2.4, type: ring, at: char.xiaoman.wristband, color: serum}, {t: [3.4, 6], type: alert_title, kind: hope, en: CURE, cn: 血清}]
+    sound: [{t: 0, sfx: pad_hope}, {t: 0, sfx: whoosh}, {t: 2.4, sfx: bell}, {t: 3.4, sfx: bell}]
+  - id: s6_title
+    title: 片名
+    duration: 4
+    purpose: 片名卡 + 悬念：威胁没有解除
+    palette: red
+    background: 黑场
+    transition_in: black
+    fx: [{t: 0, type: title_card, title: 零号样本, en: PATIENT ZERO, ep: "CRIMSON STRAIN · EP.00", tail: 它还在城里。}]
+    sound: [{t: 0, sfx: pad_dark}, {t: 0, sfx: boom}, {t: 0.2, sfx: bell_low}]

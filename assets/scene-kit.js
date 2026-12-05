@@ -84,7 +84,7 @@ window.Crimson = (() => {
     return `<text x="${x}" y="${y}" text-anchor="${align}" fill="${color(ink)}" font-size="${size}" font-weight="${weight}" font-family="${stack[font]}">${escape(value)}</text>`;
   }
 
-  function mount(film, { animationKit = false } = {}) {
+  function mount(film, { animationKit = false, format = { w: 1080, h: 1920 } } = {}) {
     if (!film?.title || !Array.isArray(film.shots) || !film.shots.length) {
       throw new Error('剧情需要 title 和至少一个镜头');
     }
@@ -101,7 +101,8 @@ window.Crimson = (() => {
     const q = new URLSearchParams(location.search);
     const capture = q.get('cap') === '1';
     const landscape = { w: 1280, h: 720, width: 1920, height: 1080, portrait: false };
-    const portrait = { w: animationKit ? 1080 : 720, h: animationKit ? 1920 : 1280, width: 1080, height: 1920, portrait: true };
+    const portrait = { w: 720, h: 1280, width: 1080, height: 1920, portrait: true };
+    const kitFrame = { w: format.w, h: format.h, width: format.w, height: format.h, portrait: format.h > format.w };
     const stage = document.getElementById('stage');
     const play = document.getElementById('play');
     const seekbar = document.getElementById('seekbar');
@@ -141,7 +142,7 @@ window.Crimson = (() => {
     }
 
     function configureAspect() {
-      frame = animationKit || layout.value === '9x16' ? portrait : landscape;
+      frame = animationKit ? kitFrame : layout.value === '9x16' ? portrait : landscape;
       stage.setAttribute('viewBox', `0 0 ${frame.w} ${frame.h}`);
       stage.style.setProperty('--ratio', `${frame.w}/${frame.h}`);
       window.__size = { width: frame.width, height: frame.height };

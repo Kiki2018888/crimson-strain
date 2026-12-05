@@ -1,0 +1,40 @@
+# 动作拆解示例《落锁》：伸手 → 碰到把手 → 落锁。写法见 references/action-breakdown.md。
+meta: {episode_title: 落锁, format: {width: 1920, height: 1080, fps: 30}, duration: 13.4}
+cast: [{id: char.zhonglao, as: 钟老, note: 老教授，动作慢、幅度小}]
+props: [prop.cabinet（片内绘制，蔚蓝圆角资料柜，把手是可转的杆）]
+scenes:
+  - id: r1_reach
+    title: 伸手
+    duration: 6
+    purpose: 钟老走到资料柜前，伸手握住把手
+    palette: blue
+    background: 蓝色室内 + 资料柜（把手转轴 [800,690]，握点 [900,690]）
+    layout: [{id: char.zhonglao, shot: medium, feet_y: 1000, scale: 1.02, stand: "standFor(left, 握点, 22°)"}]
+    camera: [{move: push_in, from: 1.3, to: 1.38, focus: [960, 660]}]
+    beats:
+      - {t: [0.3, 2.9], who: char.zhonglao, action: walk_to, params: {from_x: 1700, to: standFor}, acting: 从右边走到柜子旁，停在算好的位置}
+      - {t: [2.9, 3.25], who: char.zhonglao, action: look, params: {at: 握点}, acting: 先看把手}
+      - {t: [3.4, 4.25], who: char.zhonglao, action: reach, params: {side: left, target: 握点, anticipation: 0.2}, acting: 先回收一点再伸出，身体跟着微倾, contact: {anchor: hand_left, target: 握点, t: [4.25, 6]}}
+    sound: [{t: 0, sfx: drone}, {t: [0.3, 2.9], sfx: steps}, {t: 4.25, sfx: beep}]
+  - id: r2_insert
+    title: 特写 · 拧把手
+    duration: 3.4
+    purpose: 抓握和拧动在特写里完成（全身角色不能弯肘、动手指）
+    palette: blue
+    background: 柜门特写 + 锁灯
+    camera: [{move: push_in, from: 1.02, to: 1.08}]
+    beats:
+      - {t: [0, 0.6], who: char.zhonglao.hand, action: hand_insert, params: {form: open, from: right}, acting: 手从右侧伸入，袖子颜色与广角一致}
+      - {t: [0.6, 0.9], who: char.zhonglao.hand, action: grip, acting: 握住把手末端}
+      - {t: [1.0, 1.55], who: char.zhonglao.hand, action: turn, params: {deg: 55}, acting: 把手带着手一起向下转}
+      - {t: [1.65, 1.8], who: prop.cabinet, action: lock_on, acting: 锁灯比手晚 0.1 秒亮（sky，不用青色）}
+    sound: [{t: 0, sfx: whoosh}, {t: 0.72, sfx: pluck}, {t: 1.0, sfx: sweep}, {t: 1.65, sfx: beep}]
+  - id: r3_locked
+    title: 落锁
+    duration: 4
+    purpose: 回到广角确认结果，人物给反应
+    palette: blue
+    beats:
+      - {t: [0.2, 0.9], who: char.zhonglao, action: arm_lower, acting: 收手}
+      - {t: [1.4, 2.4], who: char.zhonglao, action: nod, params: {times: 1}, acting: 反应——满意地点头}
+    sound: [{t: 0, sfx: drone}, {t: 1.4, sfx: beep_low}]

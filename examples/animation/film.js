@@ -28,3 +28,7 @@ addScene('s1_scan', 4.2, function () {
   this.ring.set(t, responseAt, .5, ...anchorWorld(this.actor, 'scanner_screen'));
   this.indicator.style.opacity = .25 + .75 * r01(t, responseAt, responseAt + .2);
 });
+bed('s1_scan', 'drone', { f: 55, gain: .6 });
+sfx('s1_scan', .6, 'whoosh', { gain: .25 });
+sfx('s1_scan', 1.55, 'sweep');
+sfx('s1_scan', 2.0, 'beep', { f: 1320 });

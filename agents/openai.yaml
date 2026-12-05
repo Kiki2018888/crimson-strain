@@ -1,2 +1,4 @@
 interface:
   display_name: "CRIMSON STRAIN 赤疫"
+  short_description: "红黑冷切面生物危机风格的分层角色动画短片：分镜、动画、音效、自动质检，输出 MP4"
+  default_prompt: "用 $crimson-strain 把这段剧情做成 45 秒竖屏动画短片，带音效，交付 script.yaml、film.js、film.html 和 final.mp4。"

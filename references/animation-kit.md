@@ -2,9 +2,7 @@
 
 写分镜前完整阅读[《01-分镜脚本书写规范》原文](01-分镜脚本书写规范.md)。实现动画前完整阅读[《02-动画实现规范》原文](02-动画实现规范.md)，按其中的动作、运镜、节奏参数和抽帧清单执行。
 
-原文中的 `engine/` 和 `examples/ep01/` 路径以原始套件为根目录。本技能的素材范围、画幅、带声审阅和导出节点按用户已确认的当期方案及项目规范执行。本页给出已适配的接口、原创素材入口和构建命令。
-
-沿用用户提供的 `crimson-strain-animation-kit` 的分镜格式与 `addScene()` 引擎。9:16 用 1080×1920 场景坐标。横屏和双画幅用[通用镜头工具](production.md)重排。两种入口复用同一套 SVG、离线播放器、时间轴和抽帧接口。
+引擎在 `assets/animation-kit.js`，参考样片在 `examples/ep00/`（script.yaml、film.js、final.mp4、reference-sheet.png）。**所有视频都用这套引擎**：竖屏 1080×1920 为默认，横屏在构建时加 `--aspect 16x9` 改为 1920×1080，站位按《01》4.2 的横屏表重排。
 
 ## 分镜交接
 
@@ -43,7 +41,10 @@ scenes:
 | 镜头 | `setCam(cam, scale, focusX, focusY, dx, dy)` 将画面中心对准一个世界点。`shake()` 给衰减偏移。推近前先检查背景边界，镜头转向后检查人物视线和画面焦点。 |
 | 角色 | `mkChar('char.chenmo', cam, {x, y, s})` 用原画 `civ-04`，`x, y` 是脚底在世界中的位置，原 SVG 锚点 `(200, 760)`，`s` 等比，`flip:-1` 可镜像。`pose(c, {...idle(t, seed), hr, al, ar, ex})` 支持头部转动、左右臂、视线、眨眼和透明度，`walk()` / `march()` 提供起伏。 |
 | 道具与图层 | `img('prop.monitor.blue', cam, css)` 放道具。`assetAnchor(c, 'hand_right')` 得到 `[x, y, group]`，`attachGlow(c, group, x, y, options)` 让光随组运动。`pose()` 后用 `anchorWorld(c, name)` 得到当前动作中的世界坐标。自定义点可用 `toWorld(c, x, y, group)`。 |
-| 特效 | `pool()` + `burst()` 管粒子、`ring()` 管扩散环、`flashAt()` 管短闪、`alarmBorder()` 管警戒边框，`wipe()` 和 `tapeBanner()` 可用于切场。脉动 `pulse()` 与有种子的 `rnd()` 按时间求值。 |
+| 特效 | `pool()` + `burst()` / `trail()` 管粒子、`ring()` 管扩散环、`flashAt()` 管短闪、`alarmBorder()` 管警戒边框，`wipe()`、`tapeBanner()`、`virionZoom()` 用于切场，`scanBeam()`、`alarmBeam()` 管光束。脉动 `pulse()` 与有种子的 `rnd()` 按时间求值。 |
+| 招牌组件 | `ecgLine()` 心电线、`networkSpread()` 传播网络、`counter()` 计数、`hudText()` / `hudCorners()` HUD、`dossier()` 人物档案卡、`alertTitle()` 警告 / 希望标题卡、`titleCard()` 片名卡。用法见《02》4.4 和 `examples/ep00/film.js` |
+| 背景 | `bgLab()` + `bench()`、`bgOffice()`、`bgStreet()`、`bgData()`、`bgBlueRoom()`、`bgSplit()`，见《02》4.5 |
+| 声音 | `bed(场景, 名字, {from, to})` 氛围底、`sfx(场景, 秒, 名字, {gain, …})` 音效，见《02》第 6 节 |
 | 字幕 | `sub(id, t0, t1, speaker, line, color, {typewriter:false})`，`\n` 可换行。默认逐字显示，可为按实测语音同步的普通字幕关闭。套件默认字幕位置为竖屏预留右侧及底部界面区。 |
 
 套件 ID 和锚点见[素材表](../assets/library/animation.json)。灯、腕带和检测器的光效要挂在承载它的原组上。道具离手或放到桌上时，在接触帧把当前锚点交给独立道具，后续由桌面或空间坐标驱动。袖口对齐、抓握和移交需抽动作前、中、后三帧。
@@ -54,12 +55,13 @@ scenes:
 
 ## 构建和抽帧
 
-从技能目录运行。`film.js` 用普通浏览器脚本写，可设 `window.crimsonTitle`。提供 `--kit` 后也可将 `--story` 指向原套件的 `examples/ep01/film.js`。播放、拖时间轴、跳镜和 30 fps 采集使用同一时间源。
+从技能目录运行。`film.js` 用普通浏览器脚本写，可设 `window.crimsonTitle`。播放、拖时间轴、跳镜和 30 fps 采集使用同一时间源。
 
-```powershell
-node scripts/build.mjs --kit --story examples/animation/film.js --check-only
-node scripts/build.mjs --kit --story examples/animation/film.js --out scan.html
-node scripts/render.mjs --html scan.html --out scan-frames --aspect 9x16 --times 0.5,1.7,2.2,4.2
+```sh
+node scripts/build.mjs --kit --story examples/ep00/film.js --out ep00.html --overwrite
+node scripts/check.mjs --html ep00.html --out qa
+node scripts/render.mjs --html ep00.html --out frames --times 0.5,6.4,15,24.5
+node scripts/render.mjs --html ep00.html --out ep00.mp4 --overwrite
 ```
 
 [门禁扫描样例](../examples/animation/film.js)用同一个扫描器屏幕锚点驱动随臂发光和场景中的扩散环。`setup` 建完图层后，`render` 每次根据输入时间设置它用到的属性，临时效果同时给进入前与结束后的状态。用 `window.__seek(seconds)` 来回跳转核对，`window.__dur` 给总时长，`window.__size` 给采集像素尺寸。
